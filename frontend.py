@@ -30,4 +30,5 @@ with st.container(border=True):
     c1,c2,c3=st.columns([1.5,1.6,1])
     if c2.button('Predict price'):
         out=model.predict(in_vals)
-        st.subheader(f'Price💰: {out[0]}')
+        price = round(out[0], 2)
+        st.subheader(f"Price 💰: ₹{price:,.2f}")
